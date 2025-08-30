@@ -1,0 +1,37 @@
+plugins {
+    id 'java'
+}
+
+group = 'fr.aarize'
+version = '1.1'
+description = 'Plugin de tombe Minecraft'
+
+repositories {
+    mavenCentral()
+    maven {
+        url"https://jitpack.io/"
+    }
+    maven {
+        url 'https://nexus.mrcubee.net/repository/spigot'
+    }
+
+}
+
+dependencies {
+    compileOnly 'org.spigotmc:spigot-api:1.8.8-R0.1-SNAPSHOT'
+    compileOnly 'com.github.DecentSoftware-eu.DecentHolograms:decentholograms:2.9.6'
+
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(8)
+    }
+}
+
+tasks.withType(Jar) {
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}

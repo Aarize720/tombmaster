@@ -1,0 +1,7 @@
+name: TombMaster
+version: 1.1
+main: fr.aarize.tombmaster.Main
+author: Aarize
+api-version: 1.8
+depend:
+  - DecentHolograms
